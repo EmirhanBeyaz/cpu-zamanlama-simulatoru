@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Boş profil görseli">
+  <rect width="128" height="128" rx="64" fill="#e5eeff"/>
+  <circle cx="64" cy="48" r="24" fill="#c8c4d5"/>
+  <path d="M25 114c5-27 21-42 39-42s34 15 39 42" fill="#c8c4d5"/>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#777584" stroke-width="3" opacity=".45"/>
+</svg>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CPU Zamanlama Simülatörü</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#7a3003",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-secondary-container": "#fffbff",
+                        "primary-container": "#3730a3",
+                        "secondary-container": "#6063ee",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-container": "#752c00",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#4648d4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#a9a7ff",
+                        "primary-fixed": "#e2dfff",
+                        "error": "#ba1a1a",
+                        "outline": "#777584",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#544fc0",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fe9562",
+                        "on-secondary-fixed": "#07006c",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#511c00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c8c4d5",
+                        "on-surface-variant": "#464553",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary": "#1f108e",
+                        "on-primary-fixed-variant": "#3b35a7",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-fixed": "#e1e0ff",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#351000",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "gutter": "24px",
+                        "card-padding": "20px",
+                        "container-margin": "32px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "code-label": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-label": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .home-shell {
+            width: 100%;
+            max-width: none;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .home-hero {
+            min-height: clamp(340px, 40vh, 448px);
+        }
+        .home-gantt-preview {
+            width: min(420px, 32vw);
+        }
+        @media (max-width: 768px) {
+            .home-shell {
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .home-hero {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-base text-body-base">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-surface text-primary font-body-base text-body-base docked full-width top-0 bg-surface-container-low shadow-sm flex justify-between items-center w-full px-4 md:px-6 h-20 sticky z-50 border-b border-outline-variant/40">
+<div class="flex items-center gap-gutter">
+<span class="text-[28px] leading-8 font-bold text-primary tracking-tight">SimuCPU</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-3 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden ml-1 border border-outline-variant">
+<img alt="Kullanıcı Profili" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6D2rQNYo0osCaxwvYa2MyaKurIGUG0ruoT7cW81nX2O3zfWXjAErnAOzk2F607FjNk-e7jOjrxjBKXBkD8t42TrVrymaYiyfbeQjKG7RZeV2sRb2Ma-kAdXEfd-gyp7xEUZdTblCh-YvJaS2mslXBkMZptotu1QdDUtEBbmE3aEpqKIgl-xUec3_Dlfz4AVs_QBuG39EVB-iBPA6vp7pHCtHaEpYB6P7d7FEIRvb-RsMPigxrwMByPrX72SRMpc1bZAnKf4zmXb74"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="home-shell flex-grow flex flex-col py-8 md:py-10 gap-10 md:gap-section-gap">
+<!-- Hero Section -->
+<section class="home-hero relative bg-surface-container-low rounded-xl border border-outline-variant px-6 py-10 md:px-12 md:py-14 overflow-hidden shadow-sm flex items-center">
+<!-- Background Decoration (Subtle Gantt preview) -->
+<div aria-hidden="true" class="home-gantt-preview absolute right-8 top-1/2 -translate-y-1/2 opacity-10 pointer-events-none hidden lg:flex flex-col gap-3 items-end">
+<div class="h-7 bg-primary w-full rounded-sm"></div>
+<div class="h-7 bg-secondary w-[84%] rounded-sm"></div>
+<div class="h-7 bg-tertiary w-[64%] rounded-sm"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-6 max-w-3xl mx-auto">
+<h1 class="font-display-lg text-display-lg text-primary">CPU Zamanlama Simülatörü</h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-2xl">
+                    İşletim sistemlerinde süreç yönetimini anlamak için geliştirilmiş, CPU zamanlama algoritmalarını görsel olarak simüle eden modern, akademik web platformu. Analiz edin, karşılaştırın ve öğrenin.
+                </p>
+<div class="mt-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-title-sm text-title-sm hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center gap-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        Simülasyona Başla
+                    </button>
+</div>
+</div>
+</section>
+<!-- Algorithms Grid Section -->
+<section class="flex flex-col gap-6">
+<h2 class="font-headline-md text-headline-md text-on-background border-b border-outline-variant pb-2">Desteklenen Algoritmalar</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- FCFS Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-card-padding shadow-sm hover:bg-surface-container-low transition-colors group flex flex-col gap-4">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">linear_scale</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-primary mb-1">FCFS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">İlk Gelen İlk Hizmet Alır (First-Come, First-Served). En basit kuyruk mantığı.</p>
+</div>
+</div>
+<!-- SJF Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-card-padding shadow-sm hover:bg-surface-container-low transition-colors group flex flex-col gap-4">
+<div class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">sort</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-primary mb-1">SJF</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">En Kısa İş İlk (Shortest Job First). Minimum ortalama bekleme süresi hedefler.</p>
+</div>
+</div>
+<!-- Priority Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-card-padding shadow-sm hover:bg-surface-container-low transition-colors group flex flex-col gap-4">
+<div class="w-12 h-12 bg-tertiary-container text-on-tertiary-container rounded-full flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-primary mb-1">Priority</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Öncelikli Zamanlama. Her sürece atanan öncelik değerine göre işlem sırası belirler.</p>
+</div>
+</div>
+<!-- Round Robin Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-card-padding shadow-sm hover:bg-surface-container-low transition-colors group flex flex-col gap-4">
+<div class="w-12 h-12 bg-surface-tint text-on-primary rounded-full flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-primary mb-1">Round Robin</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zaman Dilimli. Zaman aşımı mantığıyla süreçler arasında adil dönüşüm sağlar.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Simple Footer -->
+<footer class="bg-surface-container py-8 mt-auto border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-container-margin text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 CPU Zamanlama Simülatörü. Akademik amaçlıdır.</p>
+</div>
+</footer>
+</body></html>

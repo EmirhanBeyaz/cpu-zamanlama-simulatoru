@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simülasyon Sayfası - SimuCPU</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#7a3003",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-secondary-container": "#fffbff",
+                        "primary-container": "#3730a3",
+                        "secondary-container": "#6063ee",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-container": "#752c00",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#4648d4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#a9a7ff",
+                        "primary-fixed": "#e2dfff",
+                        "error": "#ba1a1a",
+                        "outline": "#777584",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#544fc0",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fe9562",
+                        "on-secondary-fixed": "#07006c",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#511c00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c8c4d5",
+                        "on-surface-variant": "#464553",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary": "#1f108e",
+                        "on-primary-fixed-variant": "#3b35a7",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-fixed": "#e1e0ff",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#351000",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "gutter": "24px",
+                        "card-padding": "20px",
+                        "container-margin": "32px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "code-label": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "code-label": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    },
+                    "boxShadow": {
+                        "soft": "0 4px 6px -1px rgba(55, 48, 163, 0.08), 0 2px 4px -2px rgba(55, 48, 163, 0.08)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base text-body-base h-screen overflow-hidden flex">
+<!-- Web SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-[280px] bg-surface border-r border-outline-variant py-container-margin px-4 transition-all duration-200 ease-in-out z-20">
+<!-- Header -->
+<div class="flex items-center gap-base mb-section-gap px-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-weight="fill">memory</span>
+</div>
+<div>
+<h1 class="font-title-sm text-title-sm text-primary">CPU Zamanlayıcı</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Akademik Simülatör</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="mb-section-gap w-full bg-primary text-on-primary font-title-sm text-title-sm rounded-lg py-2 px-4 flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">add</span>
+            Yeni Simülasyon
+        </button>
+<!-- Main Nav -->
+<div class="flex flex-col gap-1 flex-1">
+<a class="bg-secondary-container text-on-secondary-container rounded-lg flex items-center gap-base p-card-padding" href="#">
+<span class="material-symbols-outlined" data-weight="fill">play_circle</span>
+<span class="font-title-sm text-title-sm">Simülasyon</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding rounded-lg hover:bg-surface-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-title-sm text-title-sm">Karşılaştırma</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding rounded-lg hover:bg-surface-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-title-sm text-title-sm">Senaryolar</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding rounded-lg hover:bg-surface-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-title-sm text-title-sm">Kullanıcı Paneli</span>
+</a>
+</div>
+<!-- Footer Nav -->
+<div class="flex flex-col gap-1 mt-auto pt-section-gap border-t border-outline-variant">
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding rounded-lg hover:bg-surface-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm">Yardım</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding rounded-lg hover:bg-surface-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Çıkış</span>
+</a>
+</div>
+</nav>
+<!-- Mobile TopNavBar -->
+<header class="md:hidden flex justify-between items-center w-full px-gutter h-16 bg-surface bg-surface-container-low shadow-sm fixed top-0 z-20">
+<div class="text-headline-md font-headline-md text-primary">SimuCPU</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Kullanıcı Profili" class="w-8 h-8 rounded-full ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9F0kILxIM34WgUxa7DfM9LyNM0DdiRwe9uwGKojCYQO1-V2t4D-DjiPj7cyrG9GWKptaNeKIPAP6eyEXDWxgLF0LuoH9qUo8m8ZfduCZje5I9vuOPAf-4n972CGvZOg8egjTR2f2zk7PENkmNWFCjn8f6-B2pmG0iXPBkGr9lISkf0pfIa5fDWPlVhpd8hggP5wfPb1JzE4v0M00dBLaG51K3_jzfnCEYfvIRqspFFMp_iT41HIXD-X6YScEz92Dh82n6AKwRe3tv"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] mt-16 md:mt-0 flex flex-col h-full overflow-hidden bg-background">
+<!-- Action Toolbar -->
+<div class="bg-surface border-b border-outline-variant py-4 px-container-margin flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+<!-- Algorithm Selection -->
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<label class="font-body-sm text-body-sm text-on-surface-variant mb-1">Algoritma Seçimi</label>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg py-2 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-title-sm text-title-sm">
+<option>First Come First Serve (FCFS)</option>
+<option>Shortest Job First (SJF)</option>
+<option>Priority Scheduling</option>
+<option>Round Robin (RR)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">arrow_drop_down</span>
+</div>
+</div>
+<!-- Quantum Value (Contextual for RR, shown as example) -->
+<div class="flex flex-col w-24">
+<label class="font-body-sm text-body-sm text-on-surface-variant mb-1">Quantum</label>
+<input class="bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-code-label text-code-label" min="1" type="number" value="2"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="bg-surface-container text-on-surface font-title-sm text-title-sm rounded-lg py-2 px-4 flex items-center gap-2 hover:bg-surface-container-highest transition-colors border border-outline-variant">
+<span class="material-symbols-outlined">save</span>
+                    Senaryoyu Kaydet
+                </button>
+<button class="bg-primary text-on-primary font-title-sm text-title-sm rounded-lg py-2 px-4 flex items-center gap-2 hover:bg-primary/90 transition-colors shadow-soft">
+<span class="material-symbols-outlined">play_arrow</span>
+                    Simülasyonu Çalıştır
+                </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="flex-1 overflow-y-auto p-container-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter h-full">
+<!-- Left Column: Process Addition Form -->
+<div class="lg:col-span-4 h-full">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-soft p-card-padding flex flex-col h-full">
+<div class="flex items-center gap-2 mb-section-gap">
+<span class="material-symbols-outlined text-primary">add_box</span>
+<h2 class="font-title-sm text-title-sm text-on-surface">Yeni Süreç Ekle</h2>
+</div>
+<form class="flex flex-col gap-4 flex-1">
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Process ID (PID)</label>
+<input class="bg-surface border border-outline-variant text-on-surface rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-code-label text-code-label" placeholder="P1" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Varış Zamanı (Arrival Time)</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant text-on-surface rounded-lg py-2 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-code-label text-code-label" min="0" placeholder="0" type="number"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">schedule</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Burst Süresi (ms)</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant text-on-surface rounded-lg py-2 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-code-label text-code-label" min="1" placeholder="5" type="number"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">timer</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Öncelik (Priority)</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant text-on-surface rounded-lg py-2 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-code-label text-code-label" min="1" placeholder="1" type="number"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">low_priority</span>
+</div>
+</div>
+<div class="mt-auto pt-section-gap">
+<button class="w-full bg-secondary-container text-on-secondary-container font-title-sm text-title-sm rounded-lg py-2 px-4 flex items-center justify-center gap-2 hover:bg-secondary transition-colors" type="button">
+<span class="material-symbols-outlined">add</span>
+                                    Kuyruğa Ekle
+                                </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Right Column: Process Table -->
+<div class="lg:col-span-8 h-full">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-soft flex flex-col h-full overflow-hidden">
+<div class="p-card-padding border-b border-outline-variant flex items-center justify-between bg-surface-bright">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">view_list</span>
+<h2 class="font-title-sm text-title-sm text-on-surface">Süreç Kuyruğu</h2>
+</div>
+<span class="bg-surface-container text-on-surface-variant font-code-label text-code-label px-2 py-1 rounded">3 Süreç</span>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface sticky top-0 border-b border-outline-variant z-10">
+<tr>
+<th class="py-3 px-4 font-body-sm text-body-sm font-semibold text-on-surface-variant tracking-wider">PID</th>
+<th class="py-3 px-4 font-body-sm text-body-sm font-semibold text-on-surface-variant tracking-wider">VARIŞ ZAMANI</th>
+<th class="py-3 px-4 font-body-sm text-body-sm font-semibold text-on-surface-variant tracking-wider">BURST SÜRESİ</th>
+<th class="py-3 px-4 font-body-sm text-body-sm font-semibold text-on-surface-variant tracking-wider">ÖNCELİK</th>
+<th class="py-3 px-4 font-body-sm text-body-sm font-semibold text-on-surface-variant tracking-wider">DURUM</th>
+<th class="py-3 px-4 font-body-sm text-body-sm font-semibold text-on-surface-variant tracking-wider text-right">İŞLEM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface">P1</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">0</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">8</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">2</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-surface-container text-on-surface-variant border border-outline-variant">
+                                                Hazır
+                                            </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface">P2</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">1</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">4</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">1</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-surface-container text-on-surface-variant border border-outline-variant">
+                                                Hazır
+                                            </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant last:border-0 hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface">P3</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">2</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">9</td>
+<td class="py-3 px-4 font-code-label text-code-label text-on-surface-variant">3</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[12px] font-medium bg-surface-container text-on-surface-variant border border-outline-variant">
+                                                Hazır
+                                            </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

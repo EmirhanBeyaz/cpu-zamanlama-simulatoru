@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Karşılaştırma - CPU Zamanlayıcı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#7a3003",
+                      "tertiary-fixed-dim": "#ffb694",
+                      "on-secondary-container": "#fffbff",
+                      "primary-container": "#3730a3",
+                      "secondary-container": "#6063ee",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f8f9ff",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-container": "#752c00",
+                      "surface-container-high": "#dce9ff",
+                      "secondary": "#4648d4",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#a9a7ff",
+                      "primary-fixed": "#e2dfff",
+                      "error": "#ba1a1a",
+                      "outline": "#777584",
+                      "on-secondary-fixed-variant": "#2f2ebe",
+                      "surface": "#f8f9ff",
+                      "surface-variant": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "surface-tint": "#544fc0",
+                      "surface-container": "#e5eeff",
+                      "surface-container-low": "#eff4ff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#fe9562",
+                      "on-secondary-fixed": "#07006c",
+                      "on-background": "#0b1c30",
+                      "tertiary": "#511c00",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c8c4d5",
+                      "on-surface-variant": "#464553",
+                      "on-surface": "#0b1c30",
+                      "tertiary-fixed": "#ffdbcc",
+                      "primary": "#1f108e",
+                      "on-primary-fixed-variant": "#3b35a7",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "secondary-fixed": "#e1e0ff",
+                      "secondary-fixed-dim": "#c0c1ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "inverse-surface": "#213145",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#351000",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-primary-fixed": "#0f0069"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "24px",
+                      "card-padding": "20px",
+                      "container-margin": "32px",
+                      "section-gap": "40px"
+              },
+              "fontFamily": {
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "code-label": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-label": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        .ambient-shadow {
+            box-shadow: 0 4px 12px rgba(55, 48, 163, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased flex">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-body-base text-body-base fixed full-width top-0 z-50 bg-surface-container-low dark:bg-surface-container-lowest shadow-sm shadow-sm flex justify-between items-center w-full px-gutter h-16 w-full">
+<div class="text-headline-md font-headline-md text-primary dark:text-primary-fixed-dim">SimuCPU</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high dark:hover:bg-surface-container transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Web Only) -->
+<aside class="hidden md:flex bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-body-sm text-body-sm fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant dark:border-outline flex flex-col h-full py-container-margin px-4 z-40 bg-surface-container-lowest">
+<div class="flex items-center gap-3 mb-section-gap px-2">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="developer_board" data-weight="fill">developer_board</span>
+</div>
+<div>
+<div class="font-title-sm text-title-sm text-primary dark:text-primary-fixed-dim">CPU Zamanlayıcı</div>
+<div class="text-on-surface-variant dark:text-surface-variant text-[12px]">Akademik Simülatör</div>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 px-4 rounded-lg font-title-sm text-title-sm flex items-center justify-center gap-2 mb-8 hover:bg-on-primary-fixed-variant transition-colors active:scale-95 duration-150 shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            Yeni Simülasyon
+        </button>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out py-3 px-4 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+                    Simülasyon
+                </a>
+<a class="bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg flex items-center gap-base p-card-padding transition-all duration-200 ease-in-out py-3 px-4" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" data-weight="fill">analytics</span>
+                    Karşılaştırma
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out py-3 px-4 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                    Senaryolar
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out py-3 px-4 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                    Kullanıcı Paneli
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out py-3 px-4 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                    Yardım
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container dark:hover:bg-surface-container-highest transition-all duration-200 ease-in-out py-3 px-4 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    Çıkış
+                </a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-[280px] pt-20 md:pt-8 px-4 md:px-gutter pb-container-margin min-h-screen">
+<header class="mb-section-gap">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Algoritma Karşılaştırması</h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-3xl">Aynı veri seti (Set A: 5 Süreç, Rastgele Varış Zamanları) üzerinde çalışan temel CPU zamanlama algoritmalarının performans analizi. Bu veriler sistemin verimliliğini değerlendirmek için kullanılabilir.</p>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter mb-gutter">
+<!-- Best Performing Highlight -->
+<div class="xl:col-span-4 flex flex-col gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding ambient-shadow flex flex-col relative overflow-hidden h-full">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary-container"></div>
+<div class="flex items-start justify-between mb-4">
+<h2 class="font-title-sm text-title-sm text-on-surface">En İyi Performans</h2>
+<span class="material-symbols-outlined text-secondary-container" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<div class="flex-1 flex flex-col justify-center items-center text-center py-6">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-4">
+<span class="font-headline-md text-headline-md text-primary">SJF</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Shortest Job First</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Minimum ortalama bekleme süresi sağlayarak bu veri setinde en verimli algoritma oldu.
+                        </p>
+</div>
+<div class="mt-auto grid grid-cols-2 gap-4 border-t border-outline-variant pt-4">
+<div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-1">Ort. Bekleme</div>
+<div class="font-title-sm text-title-sm text-primary flex items-baseline gap-1">
+                                4.2 <span class="font-code-label text-code-label text-outline">ms</span>
+</div>
+</div>
+<div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mb-1">Ort. Dönüş</div>
+<div class="font-title-sm text-title-sm text-primary flex items-baseline gap-1">
+                                8.6 <span class="font-code-label text-code-label text-outline">ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart Panel -->
+<div class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding ambient-shadow flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-title-sm text-title-sm text-on-surface">Ortalama Süre Karşılaştırması</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bekleme (Waiting) ve Dönüş (Turnaround) süreleri (ms)</p>
+</div>
+<div class="flex items-center gap-4 text-sm font-body-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-on-surface-variant">Bekleme Süresi</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-dim border border-outline-variant"></div>
+<span class="text-on-surface-variant">Dönüş Süresi</span>
+</div>
+</div>
+</div>
+<!-- CSS Bar Chart -->
+<div class="flex-1 relative mt-4 h-64 border-b border-l border-outline-variant ml-8">
+<!-- Y-Axis Labels -->
+<div class="absolute -left-8 top-0 bottom-0 flex flex-col justify-between text-right text-xs font-code-label text-outline-variant pr-2 w-8">
+<span>20</span>
+<span>15</span>
+<span>10</span>
+<span>5</span>
+<span>0</span>
+</div>
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-surface-container w-full h-0"></div>
+<div class="border-t border-surface-container w-full h-0"></div>
+<div class="border-t border-surface-container w-full h-0"></div>
+<div class="border-t border-surface-container w-full h-0"></div>
+<div class="border-t-0 w-full h-0"></div>
+</div>
+<!-- Bars Container -->
+<div class="absolute inset-0 flex justify-around items-end pt-4 pb-0 px-4">
+<!-- FCFS -->
+<div class="flex flex-col items-center group relative h-full w-16 justify-end">
+<div class="flex items-end gap-1 w-full justify-center">
+<div class="w-6 bg-primary-container rounded-t-sm transition-all duration-300" style="height: 60%;"></div>
+<div class="w-6 bg-surface-dim border-t border-l border-r border-outline-variant rounded-t-sm transition-all duration-300" style="height: 85%;"></div>
+</div>
+<div class="absolute -bottom-8 font-code-label text-code-label text-on-surface">FCFS</div>
+</div>
+<!-- SJF -->
+<div class="flex flex-col items-center group relative h-full w-16 justify-end">
+<div class="flex items-end gap-1 w-full justify-center">
+<div class="w-6 bg-primary-container rounded-t-sm transition-all duration-300" style="height: 21%;"></div>
+<div class="w-6 bg-surface-dim border-t border-l border-r border-outline-variant rounded-t-sm transition-all duration-300" style="height: 43%;"></div>
+</div>
+<div class="absolute -bottom-8 font-code-label text-code-label text-on-surface">SJF</div>
+</div>
+<!-- RR (Q=2) -->
+<div class="flex flex-col items-center group relative h-full w-16 justify-end">
+<div class="flex items-end gap-1 w-full justify-center">
+<div class="w-6 bg-primary-container rounded-t-sm transition-all duration-300" style="height: 48%;"></div>
+<div class="w-6 bg-surface-dim border-t border-l border-r border-outline-variant rounded-t-sm transition-all duration-300" style="height: 75%;"></div>
+</div>
+<div class="absolute -bottom-8 font-code-label text-code-label text-on-surface">RR (q=2)</div>
+</div>
+<!-- Priority -->
+<div class="flex flex-col items-center group relative h-full w-16 justify-end">
+<div class="flex items-end gap-1 w-full justify-center">
+<div class="w-6 bg-primary-container rounded-t-sm transition-all duration-300" style="height: 55%;"></div>
+<div class="w-6 bg-surface-dim border-t border-l border-r border-outline-variant rounded-t-sm transition-all duration-300" style="height: 80%;"></div>
+</div>
+<div class="absolute -bottom-8 font-code-label text-code-label text-on-surface">Priority</div>
+</div>
+</div>
+</div>
+<div class="h-8"></div> <!-- Spacer for x-axis labels -->
+</div>
+</div>
+<!-- Detailed Metrics Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden ambient-shadow mt-section-gap">
+<div class="p-card-padding border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-on-surface">Detaylı Performans Metrikleri</h3>
+<button class="text-secondary flex items-center gap-2 font-body-sm hover:text-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                    Raporu İndir
+                </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-bright text-on-surface-variant font-code-label text-code-label uppercase tracking-wider border-b border-outline-variant">
+<th class="py-3 px-4 font-medium">Algoritma</th>
+<th class="py-3 px-4 font-medium">Ort. Bekleme (ms)</th>
+<th class="py-3 px-4 font-medium">Ort. Dönüş (ms)</th>
+<th class="py-3 px-4 font-medium">Bağlam Değişimi</th>
+<th class="py-3 px-4 font-medium">CPU Kullanımı</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-4 font-code-label text-code-label">First Come First Serve (FCFS)</td>
+<td class="py-4 px-4">12.0</td>
+<td class="py-4 px-4">17.0</td>
+<td class="py-4 px-4">4</td>
+<td class="py-4 px-4">100%</td>
+</tr>
+<tr class="border-b border-outline-variant bg-surface-container-low hover:bg-surface-container-highest transition-colors font-medium text-primary">
+<td class="py-4 px-4 font-code-label text-code-label flex items-center gap-2">
+                                Shortest Job First (SJF)
+                                <span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold">EN İYİ</span>
+</td>
+<td class="py-4 px-4">4.2</td>
+<td class="py-4 px-4">8.6</td>
+<td class="py-4 px-4">4</td>
+<td class="py-4 px-4">100%</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-4 font-code-label text-code-label">Round Robin (q=2)</td>
+<td class="py-4 px-4">9.6</td>
+<td class="py-4 px-4">15.0</td>
+<td class="py-4 px-4">12</td>
+<td class="py-4 px-4">98%</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-4 font-code-label text-code-label">Priority (Non-Preemptive)</td>
+<td class="py-4 px-4">11.0</td>
+<td class="py-4 px-4">16.0</td>
+<td class="py-4 px-4">4</td>
+<td class="py-4 px-4">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface dark:bg-surface-dim shadow-[0_-1px_3px_rgba(0,0,0,0.1)] z-50 flex justify-around items-center h-16 pb-2 border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="play_circle">play_circle</span>
+<span class="text-[10px] font-medium">Simülasyon</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary dark:text-primary-fixed-dim bg-secondary-container/10" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics" data-weight="fill">analytics</span>
+<span class="text-[10px] font-bold">Karşılaştırma</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="text-[10px] font-medium">Senaryolar</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] font-medium">Kullanıcı Paneli</span>
+</a>
+</nav>
+</body></html>

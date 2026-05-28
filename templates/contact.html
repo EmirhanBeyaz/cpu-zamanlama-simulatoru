@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hakkında ve İletişim - CPU Zamanlayıcı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#7a3003",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-secondary-container": "#fffbff",
+                        "primary-container": "#3730a3",
+                        "secondary-container": "#6063ee",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-container": "#752c00",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#4648d4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#a9a7ff",
+                        "primary-fixed": "#e2dfff",
+                        "error": "#ba1a1a",
+                        "outline": "#777584",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "surface": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#544fc0",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fe9562",
+                        "on-secondary-fixed": "#07006c",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#511c00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c8c4d5",
+                        "on-surface-variant": "#464553",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary": "#1f108e",
+                        "on-primary-fixed-variant": "#3b35a7",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary-fixed": "#e1e0ff",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#351000",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "gutter": "24px",
+                        "card-padding": "20px",
+                        "container-margin": "32px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "code-label": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-label": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 6px -1px rgba(55, 48, 163, 0.08), 0 2px 4px -2px rgba(55, 48, 163, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Web) -->
+<nav class="hidden md:flex bg-surface fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant flex-col py-container-margin px-4 z-50">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined fill-icon text-2xl">memory</span>
+</div>
+<div>
+<h1 class="font-title-sm text-title-sm text-primary">CPU Zamanlayıcı</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Akademik Simülatör</p>
+</div>
+</div>
+<button class="mb-8 w-full bg-primary hover:bg-primary/90 text-on-primary py-3 px-4 rounded-lg font-title-sm text-title-sm flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined">add</span>
+            Yeni Simülasyon
+        </button>
+<ul class="flex-1 flex flex-col gap-2">
+<li>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container transition-all duration-200 ease-in-out rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+<span>Simülasyon</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container transition-all duration-200 ease-in-out rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Karşılaştırma</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container transition-all duration-200 ease-in-out rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Senaryolar</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container transition-all duration-200 ease-in-out rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Kullanıcı Paneli</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<ul class="flex flex-col gap-2">
+<li>
+<a class="bg-secondary-container text-on-secondary-container rounded-lg flex items-center gap-base p-card-padding transition-all duration-200 ease-in-out font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="help">help</span>
+<span class="font-bold">Yardım</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant flex items-center gap-base p-card-padding hover:bg-surface-container transition-all duration-200 ease-in-out rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Çıkış</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden bg-surface flex justify-between items-center w-full px-gutter h-16 bg-surface-container-low shadow-sm sticky top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl fill-icon">memory</span>
+<span class="text-headline-md font-headline-md text-primary">SimuCPU</span>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full md:pl-[280px] p-4 md:p-gutter lg:p-container-margin max-w-[1600px] mx-auto flex flex-col gap-section-gap">
+<!-- Header Section -->
+<header class="flex flex-col gap-2">
+<h1 class="font-display-lg text-display-lg text-on-background">Hakkında ve İletişim</h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-3xl">
+                Bu platform, işletim sistemlerindeki CPU zamanlama algoritmalarının temel prensiplerini anlamak ve görselleştirmek amacıyla tasarlanmış açık kaynaklı bir akademik simülatördür.
+            </p>
+</header>
+<!-- Bento Grid Layout for Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Concepts (Spans 8 cols on large screens) -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Intro Card -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 lg:p-8 soft-shadow flex flex-col gap-4">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined fill-icon text-3xl">science</span>
+<h2 class="font-headline-md text-headline-md">Projenin Amacı</h2>
+</div>
+<p class="font-body-base text-body-base text-on-surface leading-relaxed">
+                        İşletim sistemleri derslerinde karşılaşılan soyut zamanlama kavramlarını (FCFS, SJF, Round Robin, vb.) somutlaştırmak ve öğrencilere interaktif bir deney alanı sunmaktır. Gantt şemaları ve anlık istatistik panelleri aracılığıyla algoritmaların performans farkları veri odaklı bir yaklaşımla incelenebilir.
+                    </p>
+</article>
+<!-- Concepts Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Concept 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding soft-shadow hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">queue</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-background mb-2">Süreç Yönetimi (Process Management)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            İşletim sistemi, CPU'yu bekleyen süreçleri bir kuyruk yapısında tutar. Zamanlayıcı, bu kuyruktan hangi sürecin işlemciye aktarılacağına belirli kurallara göre karar verir.
+                        </p>
+</div>
+<!-- Concept 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding soft-shadow hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-background mb-2">Geri Dönüş Süresi (Turnaround Time)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Bir sürecin sisteme girdiği an ile işleminin tamamen bitip sistemden ayrıldığı an arasındaki toplam süredir. Algoritmaların verimlilik ölçütlerinden biridir.
+                        </p>
+</div>
+<!-- Concept 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding soft-shadow hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">hourglass_empty</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-background mb-2">Bekleme Süresi (Waiting Time)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Sürecin hazır kuyruğunda işlemciyi beklediği toplam süredir. Optimizasyon algoritmaları genellikle ortalama bekleme süresini minimize etmeyi hedefler.
+                        </p>
+</div>
+<!-- Concept 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding soft-shadow hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-background mb-2">İşlem Hacmi (Throughput)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Birim zamanda tamamlanan süreç sayısıdır. Yüksek işlem hacmi, sistemin daha verimli çalıştığının bir göstergesidir.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Contact Form (Spans 4 cols on large screens) -->
+<aside class="lg:col-span-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 lg:p-8 soft-shadow sticky top-24">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary text-2xl">mail</span>
+<h2 class="font-headline-md text-headline-md text-on-background">İletişim</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">
+                        Simülatör hakkında geri bildirimleriniz veya teknik destek talepleriniz için aşağıdaki formu doldurabilirsiniz.
+                    </p>
+<form class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-code-label text-code-label tracking-wide text-on-surface" for="name">Ad Soyad</label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-2 font-body-base text-body-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline-variant" id="name" name="name" placeholder="Tam adınız" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-code-label text-code-label tracking-wide text-on-surface" for="email">E-posta Adresi</label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-2 font-body-base text-body-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline-variant" id="email" name="email" placeholder="ornek@universite.edu.tr" type="email"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-code-label text-code-label tracking-wide text-on-surface" for="message">Mesajınız</label>
+<textarea class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-2 font-body-base text-body-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-y placeholder:text-outline-variant" id="message" name="message" placeholder="Geri bildiriminiz veya sorunuz..." rows="4"></textarea>
+</div>
+<button class="mt-2 w-full bg-primary hover:bg-primary/90 text-on-primary font-title-sm text-title-sm py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="submit">
+<span class="material-symbols-outlined">send</span>
+                            Gönder
+                        </button>
+</form>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

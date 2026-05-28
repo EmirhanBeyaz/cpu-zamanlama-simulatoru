@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Giriş Yap - CPU Zamanlayıcı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#7a3003",
+                      "tertiary-fixed-dim": "#ffb694",
+                      "on-secondary-container": "#fffbff",
+                      "primary-container": "#3730a3",
+                      "secondary-container": "#6063ee",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f8f9ff",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-container": "#752c00",
+                      "surface-container-high": "#dce9ff",
+                      "secondary": "#4648d4",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#a9a7ff",
+                      "primary-fixed": "#e2dfff",
+                      "error": "#ba1a1a",
+                      "outline": "#777584",
+                      "on-secondary-fixed-variant": "#2f2ebe",
+                      "surface": "#f8f9ff",
+                      "surface-variant": "#d3e4fe",
+                      "surface-bright": "#f8f9ff",
+                      "surface-tint": "#544fc0",
+                      "surface-container": "#e5eeff",
+                      "surface-container-low": "#eff4ff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#fe9562",
+                      "on-secondary-fixed": "#07006c",
+                      "on-background": "#0b1c30",
+                      "tertiary": "#511c00",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c8c4d5",
+                      "on-surface-variant": "#464553",
+                      "on-surface": "#0b1c30",
+                      "tertiary-fixed": "#ffdbcc",
+                      "primary": "#1f108e",
+                      "on-primary-fixed-variant": "#3b35a7",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "secondary-fixed": "#e1e0ff",
+                      "secondary-fixed-dim": "#c0c1ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "inverse-surface": "#213145",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#351000",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-primary-fixed": "#0f0069"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "24px",
+                      "card-padding": "20px",
+                      "container-margin": "32px",
+                      "section-gap": "40px"
+              },
+              "fontFamily": {
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "code-label": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-label": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-4">
+<!-- Notice: Navigation is suppressed as this is a linear transactional screen (Login) -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-surface-variant shadow-[0_4px_12px_rgba(55,48,163,0.08)] overflow-hidden">
+<div class="p-card-padding sm:p-container-margin">
+<div class="text-center mb-8">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed mb-4">
+<span class="material-symbols-outlined text-primary-fixed-variant text-4xl" style="font-variation-settings: 'FILL' 1;">
+                        developer_board
+                    </span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">SimuCPU Giriş</h1>
+<p class="font-body-base text-body-base text-on-surface-variant">Akademik CPU Zamanlayıcı Simülatörüne erişin.</p>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block font-title-sm text-title-sm text-on-surface mb-base" for="email">E-posta Adresi</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">
+                                mail
+                            </span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded-lg bg-surface-bright text-on-surface font-body-base text-body-base focus:ring-2 focus:ring-primary focus:border-primary placeholder-outline-variant" id="email" name="email" placeholder="akademik@universite.edu.tr" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-base">
+<label class="block font-title-sm text-title-sm text-on-surface" for="password">Şifre</label>
+<a class="font-body-sm text-body-sm text-primary hover:text-primary-fixed-variant transition-colors" href="#">Şifremi Unuttum</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">
+                                lock
+                            </span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded-lg bg-surface-bright text-on-surface font-body-base text-body-base focus:ring-2 focus:ring-primary focus:border-primary placeholder-outline-variant" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block font-body-sm text-body-sm text-on-surface-variant" for="remember-me">
+                        Beni Hatırla
+                    </label>
+</div>
+<div>
+<button class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm font-title-sm text-title-sm text-on-primary bg-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors active:scale-95 duration-150" type="button">
+                        Giriş Yap
+                        <span class="material-symbols-outlined ml-2 text-on-primary">
+                            login
+                        </span>
+</button>
+</div>
+</form>
+<div class="mt-8 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Hesabınız yok mu? 
+                    <a class="font-title-sm text-title-sm text-primary hover:text-primary-fixed-variant transition-colors" href="#">Kayıt Ol</a>
+</p>
+</div>
+</div>
+<div class="bg-surface-container px-card-padding py-4 border-t border-surface-variant flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-sm">
+                school
+            </span>
+<span class="font-code-label text-code-label text-outline-variant uppercase tracking-wider">
+                Güvenli Akademik Ağ
+            </span>
+</div>
+</div>
+</body></html>
